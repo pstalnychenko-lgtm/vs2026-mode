@@ -88,6 +88,15 @@ export async function activate(context: vscode.ExtensionContext) {
       quickSwitchProvider.refresh();
     }),
 
+    vscode.commands.registerCommand('vs2026.toggleTheme', async () => {
+      const workbenchConfig = vscode.workspace.getConfiguration('workbench');
+      const currentTheme = workbenchConfig.get<string>('colorTheme', 'Visual Studio 2026 Dark');
+      const nextTheme = currentTheme === 'Visual Studio 2026 Light'
+        ? 'Visual Studio 2026 Dark'
+        : 'Visual Studio 2026 Light';
+      await workbenchConfig.update('colorTheme', nextTheme, vscode.ConfigurationTarget.Global);
+    }),
+
     // Start Window
     vscode.commands.registerCommand('vs2026.openStartWindow', () => {
       StartWindowWebview.show(context);

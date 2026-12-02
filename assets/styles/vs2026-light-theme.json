@@ -1,0 +1,140 @@
+{
+  "name": "Visual Studio 2026 Light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#FFFFFF",
+    "editor.foreground": "#1E1E1E",
+    "editorLineNumber.foreground": "#6E7681",
+    "editorLineNumber.activeForeground": "#1E1E1E",
+    "editor.selectionBackground": "#ADD6FF",
+    "editor.lineHighlightBackground": "#F3F6FA",
+    "sideBar.background": "#F3F3F3",
+    "sideBar.foreground": "#1E1E1E",
+    "sideBarSectionHeader.background": "#E8E8E8",
+    "activityBar.background": "#E8E8E8",
+    "activityBar.foreground": "#1E1E1E",
+    "titleBar.activeBackground": "#DDDDDD",
+    "titleBar.activeForeground": "#1E1E1E",
+    "statusBar.background": "#007ACC",
+    "statusBar.foreground": "#FFFFFF",
+    "tab.activeBackground": "#FFFFFF",
+    "tab.activeForeground": "#1E1E1E",
+    "tab.inactiveBackground": "#ECECEC",
+    "tab.inactiveForeground": "#555555",
+    "editorGroupHeader.tabsBackground": "#ECECEC",
+    "panel.background": "#F8F8F8",
+    "panel.border": "#E0E0E0",
+    "terminal.background": "#FFFFFF",
+    "terminal.foreground": "#1E1E1E",
+    "input.background": "#FFFFFF",
+    "input.foreground": "#1E1E1E",
+    "input.border": "#CCCCCC",
+    "list.activeSelectionBackground": "#D6EBFF",
+    "list.activeSelectionForeground": "#1E1E1E",
+    "list.hoverBackground": "#E8E8E8"
+  },
+  "tokenColors": [
+    {
+      "name": "Keywords",
+      "scope": [
+        "keyword",
+        "keyword.control",
+        "storage.type",
+        "storage.modifier"
+      ],
+      "settings": {
+        "foreground": "#569CD6"
+      }
+    },
+    {
+      "name": "Types & Classes",
+      "scope": [
+        "entity.name.type",
+        "entity.name.class",
+        "support.type",
+        "support.class"
+      ],
+      "settings": {
+        "foreground": "#4EC9B0"
+      }
+    },
+    {
+      "name": "Interfaces",
+      "scope": [
+        "entity.name.type.interface"
+      ],
+      "settings": {
+        "foreground": "#B8D7A3"
+      }
+    },
+    {
+      "name": "Enums",
+      "scope": [
+        "entity.name.type.enum"
+      ],
+      "settings": {
+        "foreground": "#B8D7A3"
+      }
+    },
+    {
+      "name": "Strings",
+      "scope": [
+        "string",
+        "string.quoted"
+      ],
+      "settings": {
+        "foreground": "#D69D85"
+      }
+    },
+    {
+      "name": "Numbers",
+      "scope": [
+        "constant.numeric"
+      ],
+      "settings": {
+        "foreground": "#B5CEA8"
+      }
+    },
+    {
+      "name": "Comments",
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#57A64A",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Methods and Functions",
+      "scope": [
+        "entity.name.function",
+        "support.function"
+      ],
+      "settings": {
+        "foreground": "#DCDCAA"
+      }
+    },
+    {
+      "name": "Variables and Parameters",
+      "scope": [
+        "variable",
+        "variable.parameter"
+      ],
+      "settings": {
+        "foreground": "#9CDCFE"
+      }
+    },
+    {
+      "name": "Preprocessor and Directives",
+      "scope": [
+        "meta.preprocessor",
+        "keyword.control.directive"
+      ],
+      "settings": {
+        "foreground": "#9B9B9B"
+      }
+    }
+  ]
+}

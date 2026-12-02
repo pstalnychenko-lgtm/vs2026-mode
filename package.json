@@ -34,6 +34,11 @@
         "label": "Visual Studio 2026 Dark",
         "uiTheme": "vs-dark",
         "path": "./assets/styles/vs2026-theme.json"
+      },
+      {
+        "label": "Visual Studio 2026 Light",
+        "uiTheme": "vs",
+        "path": "./assets/styles/vs2026-light-theme.json"
       }
     ],
     "viewsContainers": {

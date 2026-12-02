@@ -9,6 +9,7 @@ export class ToolbarView {
   private startupItem: vscode.StatusBarItem;
   private runItem: vscode.StatusBarItem;
   private publishItem: vscode.StatusBarItem;
+  private themeItem: vscode.StatusBarItem;
 
   private currentConfiguration: string = 'Debug';
   private currentStartupProject?: string;
@@ -65,6 +66,13 @@ export class ToolbarView {
     this.publishItem.command = 'vs2026.publishProject';
     context.subscriptions.push(this.publishItem);
 
+    // Theme Switcher (Dark / Light with identical syntax highlighting)
+    this.themeItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
+    this.themeItem.text = '$(color-mode) Theme';
+    this.themeItem.tooltip = 'Switch VS 2026 Background (Dark / Light)';
+    this.themeItem.command = 'vs2026.toggleTheme';
+    context.subscriptions.push(this.themeItem);
+
     // Watch active editor to adapt toolbar for Python, Java, C#, JS/TS
     vscode.window.onDidChangeActiveTextEditor(editor => {
       this.adaptForEditor(editor);
@@ -118,6 +126,7 @@ export class ToolbarView {
     this.startupItem.show();
     this.runItem.show();
     this.publishItem.show();
+    this.themeItem.show();
   }
 
   public hideAll(): void {
@@ -128,6 +137,7 @@ export class ToolbarView {
     this.startupItem.hide();
     this.runItem.hide();
     this.publishItem.hide();
+    this.themeItem.hide();
   }
 
   public setConfiguration(config: string): void {
