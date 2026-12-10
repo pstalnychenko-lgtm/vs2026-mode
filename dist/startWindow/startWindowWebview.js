@@ -112,6 +112,15 @@ class StartWindowWebview {
                 else if (templateId === 'asp-minimal') {
                     await this.runCmd(`dotnet new webapi -n "${name}" -f ${framework || 'net8.0'} --use-minimal-apis`, targetDir);
                 }
+                else if (templateId === 'maui-app') {
+                    await this.generateMauiProject('maui', targetDir, name, framework || 'net10.0');
+                }
+                else if (templateId === 'maui-blazor') {
+                    await this.generateMauiProject('maui-blazor', targetDir, name, framework || 'net10.0');
+                }
+                else if (templateId === 'maui-lib') {
+                    await this.generateMauiProject('mauilib', targetDir, name, framework || 'net10.0');
+                }
                 else if (templateId === 'py-console') {
                     await this.generatePyConsole(targetDir, name);
                 }
@@ -171,6 +180,18 @@ class StartWindowWebview {
                     resolve(stdout);
             });
         });
+    }
+    async generateMauiProject(templateShortName, targetDir, name, framework) {
+        try {
+            await this.runCmd(`dotnet new ${templateShortName} -n "${name}" -f ${framework}`, targetDir);
+        }
+        catch (err) {
+            const msg = String(err?.message || err || '');
+            if (msg.includes('No templates or subcommands found') || msg.includes('No templates found')) {
+                throw new Error(`.NET MAUI workload is not installed for the active .NET SDK. Run "dotnet workload install maui" in your terminal and try again.`);
+            }
+            throw err;
+        }
     }
     async generateDotnetCleanApp(targetDir, solutionName, framework) {
         // 1. Solution
@@ -365,6 +386,7 @@ class StartWindowWebview {
     }
     .category-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 16px;
       border-bottom: 1px solid var(--vscode-panel-border);
@@ -494,6 +516,7 @@ class StartWindowWebview {
   <div class="category-tabs">
     <button class="cat-btn active" onclick="filterCat('all')">All</button>
     <button class="cat-btn" onclick="filterCat('dotnet')">.NET (C#)</button>
+    <button class="cat-btn" onclick="filterCat('maui')">.NET MAUI</button>
     <button class="cat-btn" onclick="filterCat('asp')">ASP.NET Core</button>
     <button class="cat-btn" onclick="filterCat('swift')">Swift</button>
     <button class="cat-btn" onclick="filterCat('go')">Go</button>
@@ -505,7 +528,7 @@ class StartWindowWebview {
   </div>
 
   <div class="search-filter">
-    <input type="text" id="searchInput" placeholder="Search templates (e.g. Clean App, Console App, Web API)..." oninput="filterSearch()" />
+    <input type="text" id="searchInput" placeholder="Search templates (e.g. Clean App, .NET MAUI, Console App, Web API)..." oninput="filterSearch()" />
   </div>
 
   <div class="grid-container">
@@ -533,6 +556,25 @@ class StartWindowWebview {
         <span class="template-badge">.NET C#</span>
         <div class="template-title">Worker Service (.NET)</div>
         <div class="template-desc">Background processing daemon / Windows Service template.</div>
+      </div>
+
+      <!-- .NET MAUI -->
+      <div class="template-card" data-cat="maui" data-id="maui-app" onclick="selectTemplate(this, 'maui-app', 'MyMauiApp')">
+        <span class="template-badge">.NET MAUI</span>
+        <div class="template-title">.NET MAUI App</div>
+        <div class="template-desc">Cross-platform native mobile & desktop app for Android, iOS, macOS, and Windows using C# and XAML.</div>
+      </div>
+
+      <div class="template-card" data-cat="maui" data-id="maui-blazor" onclick="selectTemplate(this, 'maui-blazor', 'MyMauiBlazorApp')">
+        <span class="template-badge">.NET MAUI</span>
+        <div class="template-title">.NET MAUI Blazor Hybrid App</div>
+        <div class="template-desc">Cross-platform .NET MAUI application hosting interactive Blazor web UI with native device APIs.</div>
+      </div>
+
+      <div class="template-card" data-cat="maui" data-id="maui-lib" onclick="selectTemplate(this, 'maui-lib', 'MyMauiLib')">
+        <span class="template-badge">.NET MAUI</span>
+        <div class="template-title">.NET MAUI Class Library</div>
+        <div class="template-desc">Shared class library for reusable .NET MAUI controls, pages, and cross-platform UI logic.</div>
       </div>
 
       <!-- ASP.NET Core -->
