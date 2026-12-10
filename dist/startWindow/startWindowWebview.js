@@ -182,16 +182,34 @@ class StartWindowWebview {
         });
     }
     async generateMauiProject(templateShortName, targetDir, name, framework) {
-        try {
-            await this.runCmd(`dotnet new ${templateShortName} -n "${name}" -f ${framework}`, targetDir);
-        }
-        catch (err) {
-            const msg = String(err?.message || err || '');
-            if (msg.includes('No templates or subcommands found') || msg.includes('No templates found')) {
-                throw new Error(`.NET MAUI workload is not installed for the active .NET SDK. Run "dotnet workload install maui" in your terminal and try again.`);
+        const candidates = ['dotnet'];
+        const fallbackPaths = [
+            '/usr/local/share/dotnet/dotnet',
+            '/opt/homebrew/bin/dotnet',
+            path.join(os.homedir(), '.dotnet', 'dotnet')
+        ];
+        for (const p of fallbackPaths) {
+            if (fs.existsSync(p)) {
+                candidates.push(`"${p}"`);
             }
-            throw err;
         }
+        let lastError;
+        for (const dotnetBin of candidates) {
+            try {
+                await this.runCmd(`${dotnetBin} new ${templateShortName} -n "${name}" -f ${framework}`, targetDir);
+                return;
+            }
+            catch (err) {
+                lastError = err;
+                const msg = String(err?.message || err || '');
+                const isMissingTemplate = msg.includes('No templates or subcommands found') ||
+                    msg.includes('No templates found');
+                if (!isMissingTemplate) {
+                    throw err;
+                }
+            }
+        }
+        throw new Error(`.NET MAUI workload is not installed in any detected .NET SDK. Run "dotnet workload install maui" in your terminal and try again. (${String(lastError?.message || lastError || '')})`);
     }
     async generateDotnetCleanApp(targetDir, solutionName, framework) {
         // 1. Solution
